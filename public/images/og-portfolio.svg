@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#EAEAEA"/>
+  
+  <!-- Subtle Grid Lines -->
+  <line x1="60" y1="0" x2="60" y2="630" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+  <line x1="1140" y1="0" x2="1140" y2="630" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+  <line x1="0" y1="52" x2="1200" y2="52" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+  <line x1="0" y1="578" x2="1200" y2="578" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+
+  <!-- Brand Eyebrow -->
+  <text x="100" y="140" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2" fill="#666666">SHIVAM SINGH // PORTFOLIO</text>
+  <circle cx="900" cy="135" r="7" fill="#2B00FF"/>
+  <text x="920" y="140" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="1" fill="#2B00FF">[ BASED IN DEHRADUN, INDIA ]</text>
+
+  <!-- Big Hero Headline -->
+  <text x="100" y="270" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="78" font-weight="900" letter-spacing="-3" fill="#000000">SHIVAM SINGH.</text>
+  <text x="100" y="340" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="32" font-weight="500" letter-spacing="-1" fill="#333333">UI/UX Design Student • Academic UX Researcher</text>
+  
+  <rect x="100" y="380" width="1000" height="1" fill="rgba(0,0,0,0.12)"/>
+
+  <!-- Description -->
+  <text x="100" y="440" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="300" letter-spacing="-0.5" fill="#444444">
+    Exploring how research and thoughtful interface design help people understand and use digital products.
+  </text>
+  <text x="100" y="480" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" letter-spacing="-0.3" fill="#666666">
+    Bachelor of Design, Graphic Era Deemed to be University
+  </text>
+
+  <!-- Footer Tag -->
+  <text x="100" y="550" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1" fill="#000000">FEATURED: "UNDERSTANDING HOW STUDENTS LEARN BEYOND LECTURES"</text>
+</svg>

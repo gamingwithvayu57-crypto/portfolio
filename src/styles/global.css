@@ -1,0 +1,112 @@
+:root {
+  --color-bg: #EAEAEA;
+  --color-surface: #FFFFFF;
+  --color-text-main: #000000;
+  --color-text-dim: #333333;
+  --color-text-muted: #666666;
+  --color-text-works-dim: #8E8E93;
+  --color-border: rgba(0, 0, 0, 0.12);
+  --color-border-grid: rgba(0, 0, 0, 0.18);
+  --color-accent: #2B00FF;
+  --color-accent-hover: #1E00B3;
+  --color-dark-bg: #0D0D0D;
+  --font-main: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --nav-height: 54px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--color-bg);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  background: #000;
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 100000;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Anchor offset for fixed header */
+[id] {
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+/* Button & Link base resets */
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Subtle typography helpers matching Aaron's reference */
+.tracking-tight-title {
+  letter-spacing: -2px;
+}
+.tracking-tight-hero {
+  letter-spacing: -4px;
+}
+
+/* Live announcement utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
