@@ -6,10 +6,12 @@ interface FooterProps {
   onNavigate: (path: string) => void;
 }
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
-  const currentYear = new Date().getFullYear();
+  const currentYear = CURRENT_YEAR;
 
   const handleCopyEmail = async (e: React.MouseEvent) => {
     e.preventDefault();
