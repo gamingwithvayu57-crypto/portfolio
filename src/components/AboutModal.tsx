@@ -1,278 +1,226 @@
 interface AboutModalProps {
   onClose: () => void;
-  onOpenContact: () => void;
   onOpenLightbox: (images: [string, string][], index: number) => void;
+  onCopyEmail: () => void;
 }
 
-export function AboutModal({ onClose, onOpenContact, onOpenLightbox }: AboutModalProps) {
-  const exp = [
-    [
-      "Aug 2025 – Present",
-      "B.Des UI/UX Design Student",
-      "Graphic Era Deemed to be University, Dehradun",
-      [
-        "Foundational coursework in human-computer interaction, user-centered design, and UX research methodologies.",
+export function AboutModal({ onClose, onOpenLightbox, onCopyEmail }: AboutModalProps) {
+  const experiences = [
+    {
+      period: "Aug 2025 – Present",
+      title: "B.Des UI/UX Design Student",
+      org: "Graphic Era Deemed to be University, Dehradun",
+      points: [
+        "Specializing in human-computer interaction, user-centered inquiries, and UX research methodologies.",
         "Developing end-to-end user flows, wireframes, and high-fidelity interactive prototypes in Figma.",
-        "Applying design thinking to identify cognitive friction points and simplify digital experiences."
+        "Connecting user cognitive friction points with empirical design decisions."
       ]
-    ],
-    [
-      "2025 – 2026",
-      "Lead UX Researcher",
-      "Student Learning Beyond Lectures (Academic Inquiry)",
-      [
+    },
+    {
+      period: "2025 – 2026",
+      title: "Lead UX Researcher & Author",
+      org: "Student Learning Beyond Lectures (Academic Inquiry)",
+      points: [
         "Investigated why university students attend classroom lectures yet turn to YouTube for subject clarity.",
         "Formulated qualitative user interview frameworks, empathy maps, and comprehension journey flows.",
         "Translated behavioral research into design recommendations for modular asynchronous learning tools."
       ]
-    ],
-    [
-      "2024 – 2025",
-      "Interface Design & Prototyping",
-      "Self-Initiated & Collaborative UX Projects",
-      [
-        "Explored fintech loan flows, spatial wayfinding architecture, and design system component libraries.",
-        "Built clickable prototypes testing micro-interactions, layout ergonomics, and visual hierarchy."
+    },
+    {
+      period: "2025 – 2026",
+      title: "Information Designer & Author",
+      org: "India National Education Policy 2020 (NEP 2020)",
+      points: [
+        "Synthesized 66 pages and 27 chapters of national policy into accessible digital stakeholder pathways.",
+        "Created the 5+3+3+4 pedagogical structure simulator and 6-stop student progression journey.",
+        "Designed and deployed the live interactive portal at new-education-policy-2020.vercel.app."
       ]
-    ]
+    }
   ];
 
-  const chips = (arr: string[]) =>
-    arr.map(t => (
-      <span key={t}>{t}</span>
-    ));
+  const certs = [
+    "Enterprise Design Thinking Practitioner — IBM",
+    "What Is Generative AI? (Foundational Knowledge)",
+    "Leadership Communication in the Flow of Work",
+    "Graphic Design Essentials"
+  ];
 
   return (
     <div
-      className="modal"
+      className="yx-modal-overlay"
       role="dialog"
+      aria-modal="true"
       aria-label="About Shivam Singh"
       onClick={e => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="mwin">
-        <div className="tb">
-          <span className="t">ABOUT_ME.TXT</span>
-          <button className="x" onClick={onClose} aria-label="Close">
-            X
+      <div className="yx-modal-window">
+        {/* Topbar */}
+        <div className="yx-modal-topbar">
+          <span className="yx-modal-top-title">DOSSIER // SHIVAM_SINGH.BIO</span>
+          <button
+            type="button"
+            className="yx-modal-close-btn"
+            onClick={onClose}
+            aria-label="Close About"
+          >
+            ✕
           </button>
         </div>
-        <div className="mbody">
-          <div className="lvbar">
-            <span>PLAYER 1</span>
-            <span>B.DES UI/UX DESIGN STUDENT · DEHRADUN</span>
-          </div>
-          <div className="ab-hero">
+
+        {/* Body */}
+        <div className="yx-modal-body">
+          <div style={{ display: "grid", gridTemplateColumns: "140px minmax(0, 1fr)", gap: "28px", alignItems: "center" }}>
             <figure
-              className="ab-photo"
+              style={{
+                width: "140px",
+                height: "140px",
+                borderRadius: "var(--radius-xl)",
+                overflow: "hidden",
+                border: "2px solid var(--color-border-strong)",
+                cursor: "zoom-in"
+              }}
               onClick={() => onOpenLightbox([["/images/avatar.jpg", "Shivam Singh · UI/UX Design Student"]], 0)}
-              style={{ cursor: "zoom-in" }}
             >
               <img
                 src="/images/avatar.jpg"
                 alt="Shivam Singh"
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
             </figure>
-            <div className="ab-intro">
-              <p className="kick">B.DES UI/UX DESIGN STUDENT · UX RESEARCHER</p>
-              <h1>Shivam Singh</h1>
-              <p className="sub">
-                I’m a 2nd year B.Des UI/UX Design student at Graphic Era Deemed to be University interested in one simple question:
-                <b> How do we make digital products easier to understand and easier to use?</b> My interest in UX started with
-                interface design, but it quickly grew into understanding why users struggle, how they behave, and how research
-                can influence better design decisions.
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+              <span className="yx-modal-kicker">UI/UX DESIGN STUDENT · UX RESEARCHER</span>
+              <h2 style={{ fontSize: "32px", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1 }}>
+                Shivam Singh
+              </h2>
+              <p style={{ fontSize: "15px", color: "var(--color-text-secondary)" }}>
+                Graphic Era Deemed to be University · Dehradun, Uttarakhand, India
               </p>
-              <p className="sub" style={{ marginTop: "10px" }}>
-                I’m currently building my skills across UX Research, User Flows, Wireframing, Prototyping, UI Design, Figma,
-                Design Thinking, and Interaction Design. I enjoy solving real problems through research—connecting user problems,
-                research insights, and clear product decisions.
-              </p>
-              <div className="stats">
-                <div>
-                  <b>4 YR</b>
-                  <span>B.DES DEGREE</span>
-                </div>
-                <div>
-                  <b>4</b>
-                  <span>CERTIFICATIONS</span>
-                </div>
-                <div>
-                  <b>100%</b>
-                  <span>DEDICATED TO UX</span>
-                </div>
-              </div>
-              <div className="ab-links">
+              <div style={{ display: "flex", gap: "10px", marginTop: "6px", flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  onClick={onCopyEmail}
+                  className="yx-btn-view"
+                  style={{
+                    fontSize: "12px",
+                    fontFamily: "var(--font-mono)",
+                    backgroundColor: "var(--color-bg-secondary)",
+                    padding: "6px 14px",
+                    borderRadius: "var(--radius-full)"
+                  }}
+                >
+                  COPY EMAIL ↗
+                </button>
                 <a
-                  className="pbtn"
                   href="https://www.linkedin.com/in/shivam-singh-uxdesigner"
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="yx-btn-view"
+                  style={{
+                    fontSize: "12px",
+                    fontFamily: "var(--font-mono)",
+                    backgroundColor: "var(--color-bg-secondary)",
+                    padding: "6px 14px",
+                    borderRadius: "var(--radius-full)"
+                  }}
                 >
                   LINKEDIN ↗
                 </a>
                 <a
-                  className="pbtn"
                   href="https://github.com/gamingwithvayu57-crypto"
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="yx-btn-view"
+                  style={{
+                    fontSize: "12px",
+                    fontFamily: "var(--font-mono)",
+                    backgroundColor: "var(--color-bg-secondary)",
+                    padding: "6px 14px",
+                    borderRadius: "var(--radius-full)"
+                  }}
                 >
                   GITHUB ↗
                 </a>
-                <button className="pbtn" onClick={onOpenContact}>
-                  SAY HI ►
-                </button>
               </div>
             </div>
           </div>
 
-          <div className="ab-grid">
-            <section className="ab-main">
-              <div className="cs-text" style={{ padding: 0 }}>
-                <h3>Quest log · experience & research</h3>
-              </div>
-              <ol className="quest">
-                {exp.map(([d, r, c, b], i) => (
-                  <li key={i}>
-                    <span className="qd">{d as string}</span>
-                    <b>{r as string}</b>
-                    <em>{c as string}</em>
-                    <ul>
-                      {(b as string[]).map((x, j) => (
-                        <li key={j}>{x}</li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ol>
-            </section>
-            <aside className="ab-side">
-              <div className="cs-text" style={{ padding: 0 }}>
-                <h3>Trophies & Certifications</h3>
-              </div>
-              <ul className="troph">
-                <li>
-                  <b>Enterprise Design Thinking Practitioner</b>
-                  Certified by IBM Enterprise Design Thinking. Practical mastery of user-centered problem frames, empathy maps, and agile loops.
-                </li>
-                <li>
-                  <b>What Is Generative AI?</b>
-                  Understanding generative models, prompt engineering, and their application in accelerating design ideation.
-                </li>
-                <li>
-                  <b>Leadership Communication in the Flow of Work</b>
-                  Professional communication strategies for cross-functional design, product, and research collaboration.
-                </li>
-                <li>
-                  <b>Graphic Design Essentials</b>
-                  Core principles of visual hierarchy, composition, color theory, typography, and contrast.
-                </li>
-              </ul>
-              <div className="cs-text" style={{ padding: "18px 0 0" }}>
-                <h3>Save points · education</h3>
-              </div>
-              <ul className="exp">
-                <li>
-                  <span>Aug 2025 – May 2029</span>
-                  <b>Bachelor of Design (UI/UX)</b>
-                  Graphic Era Deemed to be University, Dehradun
-                </li>
-                <li>
-                  <span>Apr 2013 – Mar 2025</span>
-                  <b>10+2 Certificate · Senior School</b>
-                  T.C.G. PUBLIC SCHOOL (Physics, Chemistry, Mathematics, English, Physical Education, Fine Arts)
-                </li>
-              </ul>
-              <div className="cs-text" style={{ padding: "18px 0 0" }}>
-                <h3>Contact</h3>
-              </div>
-              <ul className="contact">
-                <li>
-                  <span>EMAIL</span>
-                  <code>officialshivamsingh.in@gmail.com</code>
-                </li>
-                <li>
-                  <span>BASE</span>
-                  <code>Dehradun, Uttarakhand, India</code>
-                </li>
-              </ul>
-            </aside>
+          {/* Bio text */}
+          <div className="yx-case-section">
+            <h3>Philosophy &amp; Inquiry</h3>
+            <p className="yx-quote-text" style={{ fontSize: "22px" }}>
+              “How do we make digital products easier to understand and easier to use?”
+            </p>
+            <p style={{ fontSize: "15px", lineHeight: 1.7, color: "var(--color-text-secondary)" }}>
+              My interest in UX started with interface design, but it quickly grew into something bigger: understanding
+              why users struggle, how they behave under confusion, and how structured research directly informs cleaner
+              product decisions.
+            </p>
           </div>
 
-          <div className="ab-grid ab-three">
-            <section>
-              <div className="cs-text" style={{ padding: 0 }}>
-                <h3>Skills unlocked</h3>
-              </div>
-              <div className="tagz">
-                {chips([
-                  "UX Research",
-                  "Journey Mapping",
-                  "Empathy Mapping",
-                  "User-Centered Design",
-                  "User Flows",
-                  "Wireframing",
-                  "Prototyping",
-                  "UI Design",
-                  "Design Thinking",
-                  "Interaction Design"
-                ])}
-              </div>
-            </section>
-            <section>
-              <div className="cs-text" style={{ padding: 0 }}>
-                <h3>Inventory · software</h3>
-              </div>
-              <div className="tagz">
-                {chips([
-                  "Figma",
-                  "FigJam",
-                  "Illustrator",
-                  "Photoshop",
-                  "Protopie",
-                  "Miro",
-                  "Notion",
-                  "InDesign"
-                ])}
-              </div>
-            </section>
-            <section>
-              <div className="cs-text" style={{ padding: 0 }}>
-                <h3>Power-ups · AI tools</h3>
-              </div>
-              <div className="tagz">
-                {chips(["Generative AI", "Midjourney", "ChatGPT", "Claude", "Gemini"])}
-              </div>
-            </section>
+          {/* Experience timeline */}
+          <div className="yx-case-section">
+            <h3>Education &amp; Academic Inquiries</h3>
+            <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+              {experiences.map((exp, i) => (
+                <div
+                  key={i}
+                  style={{
+                    padding: "18px 22px",
+                    backgroundColor: "var(--color-bg-secondary)",
+                    borderRadius: "var(--radius-lg)",
+                    border: "1px solid var(--color-border-default)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "6px"
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "4px" }}>
+                    <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--color-text-primary)" }}>
+                      {exp.title}
+                    </span>
+                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--color-text-muted)" }}>
+                      {exp.period}
+                    </span>
+                  </div>
+                  <span style={{ fontSize: "13.5px", color: "var(--color-accent-blue)", fontWeight: 500 }}>
+                    {exp.org}
+                  </span>
+                  <ul style={{ paddingLeft: "18px", marginTop: "8px", fontSize: "13.5px", color: "var(--color-text-secondary)", lineHeight: 1.6 }}>
+                    {exp.points.map((pt, pIdx) => (
+                      <li key={pIdx}>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="ab-grid ab-two">
-            <section>
-              <div className="cs-text" style={{ padding: 0 }}>
-                <h3>Languages</h3>
-              </div>
-              <div className="tagz">{chips(["English", "Hindi"])}</div>
-            </section>
-            <section>
-              <div className="cs-text" style={{ padding: 0 }}>
-                <h3>Side quests</h3>
-              </div>
-              <div className="tagz">
-                {chips([
-                  "Fine Arts",
-                  "Tech Exploration",
-                  "Gaming",
-                  "Digital Illustration",
-                  "Product Dissections"
-                ])}
-              </div>
-            </section>
-          </div>
-
-          <div className="mnext" style={{ justifyContent: "center" }}>
-            <button className="pbtn pbtn-close" onClick={onClose} aria-label="Close window">
-              ✕ CLOSE ABOUT ME
-            </button>
+          {/* Certifications */}
+          <div className="yx-case-section">
+            <h3>Certifications &amp; Credentials</h3>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px" }}>
+              {certs.map((c, i) => (
+                <div
+                  key={i}
+                  style={{
+                    padding: "12px 16px",
+                    backgroundColor: "var(--color-bg-secondary)",
+                    borderRadius: "var(--radius-md)",
+                    border: "1px solid var(--color-border-default)",
+                    fontSize: "13px",
+                    fontWeight: 500
+                  }}
+                >
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "10.5px", color: "var(--color-text-muted)", display: "block", marginBottom: "4px" }}>
+                    CREDENTIAL 0{i + 1}
+                  </span>
+                  {c}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
