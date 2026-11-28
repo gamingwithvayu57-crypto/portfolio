@@ -327,7 +327,24 @@ export function ProjectModal({ projectKey, onClose, onNavigate, onOpenLightbox }
                 {P.meta.map(([dt, dd]) => (
                   <div key={dt}>
                     <dt>{dt.toUpperCase()}</dt>
-                    <dd>{dd}</dd>
+                    <dd>
+                      {dd.startsWith("http") ? (
+                        <a
+                          href={dd}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            color: "var(--blue)",
+                            textDecoration: "underline",
+                            wordBreak: "break-all"
+                          }}
+                        >
+                          {dd} ↗
+                        </a>
+                      ) : (
+                        dd
+                      )}
+                    </dd>
                   </div>
                 ))}
               </dl>

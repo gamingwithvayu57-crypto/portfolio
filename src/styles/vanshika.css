@@ -777,7 +777,7 @@ body.locked .rider {
   grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
   gap: clamp(10px, 1.6vw, 18px);
   width: 100%;
-  max-width: 760px;
+  max-width: 1140px;
   justify-content: center
 }
 

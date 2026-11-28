@@ -46,12 +46,14 @@ export interface OrderItem {
 
 export const ORDER: OrderItem[] = [
   { k: "student-learning", n: "Student Learning Beyond Lectures", d: "Academic UX Research" },
-  { k: "behaviour-decode", n: "Behaviour Decode: Why Do We Snooze?", d: "UX Behaviour Study" }
+  { k: "behaviour-decode", n: "Behaviour Decode: Why Do We Snooze?", d: "UX Behaviour Study" },
+  { k: "nep-2020", n: "National Education Policy (NEP 2020)", d: "Information Design & Policy UX" }
 ];
 
 export const FILE_MAP: Record<string, string> = {
   "student-learning": "STUDENT_LEARNING.EXE",
-  "behaviour-decode": "BEHAVIOUR_DECODE.EXE"
+  "behaviour-decode": "BEHAVIOUR_DECODE.EXE",
+  "nep-2020": "NEP_2020.EXE"
 };
 
 export const LEG_SEGMENTS = [
@@ -279,6 +281,97 @@ export const PROJECTS: Record<string, ProjectData> = {
           ["#0f172a", "Obsidian Dark", "Structural frames, high-contrast borders, and editorial typography."],
           ["#faf9f6", "Canvas Ivory", "Warm editorial paper background supporting extended reading and contemplation."],
           ["#64748b", "Analytical Slate", "Secondary data connectors, timeline dots, and environmental metadata."]
+        ]
+      }
+    ]
+  },
+  "nep-2020": {
+    title: "India National Education Policy (NEP 2020)",
+    kicker: "Information Design Elective · Policy Simplification · Interactive UX",
+    cover: "/img/cover-nep-2020.webp",
+    sub: "An interactive digital information design experience translating India's National Education Policy 2020 into accessible, human-centered pathways—featuring the 5+3+3+4 pedagogical structure simulator, an interactive student journey map, and the Academic Bank of Credits (ABC) framework.",
+    meta: [
+      ["Designer & Author", "Shivam Singh"],
+      ["Degree Program", "Bachelor of Design (B.Des)"],
+      ["Course / Elective", "Information Design Elective Project"],
+      ["Institution", "Graphic Era Deemed to be University"],
+      ["Live Experience", "https://new-education-policy-2020.vercel.app/"]
+    ],
+    tools: ["figma", "notion", "react", "illustrator"],
+    sections: [
+      {
+        h: "01 / The Design Challenge: Demystifying National Policy",
+        html: `<p>National policy documents are often published as monolithic 60+ page legal texts filled with dense administrative vocabulary. As a B.Des UI/UX student exploring information design, I took on the challenge of transforming the <b>Ministry of Education's National Education Policy 2020 (NEP 2020)</b> into an engaging, accessible, and interactive digital experience.</p>
+        <div class="callout-box">
+          <p class="callout-label">INFORMATION DESIGN OBJECTIVE</p>
+          <p>Translate 66 pages and 27 chapters into three empathetic, audience-specific lenses (Parents, Educators, and Students) backed by interactive simulators and zero bureaucratic jargon.</p>
+        </div>
+        <ul class="rules">
+          <li><b>For Parents:</b> Clarifying why preschool starts at age 3 in Anganwadis and why high-stakes exams are eliminated in favor of play-based developmental cognitive growth.</li>
+          <li><b>For Educators:</b> Visualizing continuous professional development (50 hours annual CPD) and the shift toward experiential inquiry pedagogy.</li>
+          <li><b>For Students:</b> Mapping flexible subject combinations with zero rigid stream barriers, low-stakes bi-annual board exams, and transferable digital credits.</li>
+        </ul>`,
+        imgs: [["/img/cover-nep-2020.webp", "NEP 2020 Visual Experience: Official Policy Dossier & Interactive Portal", "wide"]]
+      },
+      {
+        h: "02 / The 5+3+3+4 Pedagogical Structure Simulator",
+        html: `<p>NEP 2020 replaces the historic 34-year-old 10+2 educational model with a progressive <b>5+3+3+4 cognitive developmental structure</b>. To communicate this transition effectively, I designed an interactive age-range slider simulator allowing users to explore curriculum focus and assessment methods dynamically across four stages:</p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <b>FOUNDATIONAL (Ages 3–8)</b>
+            <p>Balvatika/Anganwadi &amp; Grades 1–2. Play-based discovery, language immersion, and zero written examinations.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <b>PREPARATORY (Ages 8–11)</b>
+            <p>Grades 3–5. Gradual transition from play to interactive classroom learning, building literacy and numeracy.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <b>MIDDLE (Ages 11–14)</b>
+            <p>Grades 6–8. Subject-oriented learning across Math, Sciences, Humanities, Coding, and 10 Bagless vocational days.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <b>SECONDARY (Ages 14–18)</b>
+            <p>Grades 9–12. Multidisciplinary study, critical inquiry, low-stakes board exams, and custom subject combinations.</p>
+          </div>
+        </div>`,
+        imgs: [["/img/nep-5334-diagram.webp", "Official 5+3+3+4 Pedagogical Restructuring Framework from Ministry of Education Page 6", "wide"]]
+      },
+      {
+        h: "03 / The 6-Stop Interactive Student Journey Map",
+        html: `<p>A centerpiece of the experience is the <b>Student Journey Map (Ages 3 to 21+)</b>—a spatial progression tracing a learner's growth through six milestone policy stops. Each stop provides auditory read-aloud support, interactive hotspot pins, and deep policy citations:</p>
+        <ul class="rules">
+          <li><b>Stop 1 (Ages 3–6):</b> Early Childhood Care (ECCE) in Anganwadis fostering 85% early brain development.</li>
+          <li><b>Stop 2 (Ages 6–8):</b> Foundational Literacy &amp; Numeracy (FLN) through mother tongue and regional languages.</li>
+          <li><b>Stop 3 (Ages 8–11):</b> Preparatory experiential pedagogy replacing rote memorization.</li>
+          <li><b>Stop 4 (Ages 11–14):</b> Middle school coding, hands-on craft exploration, and vocational integration.</li>
+          <li><b>Stop 5 (Ages 14–18):</b> Secondary freedom—blending Physics with Design Thinking, Music with Mathematics.</li>
+          <li><b>Stop 6 (Ages 18–21+):</b> Higher education multidisciplinary degrees with DigiLocker credit banking.</li>
+        </ul>`,
+        imgs: [["/img/nep-student-journey.jpg", "Interactive Student Journey Map: Tracing educational milestones across ages 3 to 21+", "wide"]]
+      },
+      {
+        h: "04 / Academic Bank of Credits (ABC) & Multiple Degree Exits",
+        html: `<p>Under NEP 2020, higher education eliminates rigid drop-out penalties. Through the <b>Academic Bank of Credits (ABC)</b>, students earn digital credits deposited directly into DigiLocker, allowing them to pause, work, and resume studies at any institution nationwide:</p>
+        <ul class="rules">
+          <li><b>Year 1 (44 Credits):</b> Undergraduate Certificate — entry-level professional qualification.</li>
+          <li><b>Year 2 (88 Credits):</b> Undergraduate Diploma — technical or vocational credential.</li>
+          <li><b>Year 3 (132 Credits):</b> Bachelor's Degree — major discipline graduation.</li>
+          <li><b>Year 4 (176 Credits):</b> Multidisciplinary Bachelor's with Research — direct pathway to doctoral research.</li>
+        </ul>
+        <div class="highlight-banner">
+          <b>DIGITAL-FIRST ACCESSIBILITY</b>
+          <p>Featuring full bilingual English/Hindi localization, real-time reading progress indicators, and WCAG AA color contrast standards.</p>
+        </div>`,
+        swatches: [
+          ["#8d4f30", "National Terracotta", "Warm authoritative hero framing, educator pathways, and primary branding."],
+          ["#cc8861", "Warm Ochre Accent", "Active progression chips, timeline milestones, and gradient highlights."],
+          ["#ebeae7", "Oyster Linen", "Warm high-contrast paper background supporting comfortable extended reading."],
+          ["#c98a42", "Emblem Gold", "Official seal accents, verification badges, and key policy citations."],
+          ["#1b1919", "Obsidian Body Ink", "High-legibility typography optimized for screens across multiple languages."]
         ]
       }
     ]
