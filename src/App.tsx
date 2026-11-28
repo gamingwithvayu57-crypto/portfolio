@@ -134,11 +134,16 @@ export function App() {
 
   return (
     <div className="yx-app-root">
+      {/* Ambient Liquid Glowing Color Orbs */}
+      <div className="yx-ambient-orb yx-orb-1" aria-hidden="true" />
+      <div className="yx-ambient-orb yx-orb-2" aria-hidden="true" />
+      <div className="yx-ambient-orb yx-orb-3" aria-hidden="true" />
+
       {/* Custom Fluid Cursor */}
       <CursorDot />
 
       {/* Sticky Top Navigation Bar */}
-      <TopNav onOpenAbout={openAbout} />
+      <TopNav onOpenAbout={openAbout} onCopyEmail={handleCopyEmail} />
 
       {/* Main View Router: Dashboard / Projects */}
       <main>
@@ -151,6 +156,19 @@ export function App() {
             }}
             onOpenAbout={openAbout}
             onCopyEmail={handleCopyEmail}
+            onCopyPhone={() => {
+              const phone = "+91 95484 38240";
+              try {
+                navigator.clipboard.writeText(phone).then(
+                  () => showToast("COPIED PHONE NUMBER: +91 95484 38240"),
+                  () => showToast(phone)
+                );
+              } catch {
+                showToast(phone);
+              }
+            }}
+            isDark={isDark}
+            onToggleTheme={() => setIsDark(prev => !prev)}
           />
         ) : (
           <ProjectsView onSelectProject={openProject} />
